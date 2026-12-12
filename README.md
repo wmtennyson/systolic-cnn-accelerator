@@ -31,14 +31,21 @@ Each folder has a README.md that says what is in it.
 
 ## How to run the hardware
 
-Every hardware folder works on its own and runs from its `sim/` folder. `filelist` lists paths relative to `sim/` (`../verilog/...`), and the testbenches open their data files relative to `sim/`.
+Every hardware folder works on its own and runs from its `sim/` folder. `filelist` lists paths relative to `sim/` (`../verilog/...`), and the testbenches open their data files relative to `sim/`. Before running the hardware simulations, execute the following commands to set up the simulation aliases:
 
+```bash
+alias iveri="iverilog -g2012 -o compiled -c"
+alias irun="vvp compiled"
+alias wave="gtkwave"
 ```
-cd Part1_Vanilla/hardware/sim            # or Part2_Diff_Processing/sim, or Part3_Alphas/<alpha>/hardware/sim
+
+Then navigate to the desired simulation directory and run:
+
+```bash
+cd Part1_Vanilla/hardware/sim  # or Part2_Diff_Processing/sim, or Part3_Alphas/<alpha>/hardware/sim
 iveri filelist
 irun
 ```
-
 `Part3_Alphas/alpha_output_stationary` uses a cocotb testbench instead: `cd hardware/sim` and run `make`.
 
 An FPGA inference accelerator built around an 8×8 two-dimensional systolic array for low-precision convolution. The project connects quantization-aware VGG16 training, integer reference modeling, RTL verification, and FPGA implementation targeting the Intel Cyclone IV GX.
